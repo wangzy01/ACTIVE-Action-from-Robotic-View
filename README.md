@@ -1,6 +1,6 @@
 # ACTIVE: Action from Robotic View 🤖
 
-[![🌐 Project Page](https://img.shields.io/badge/🌐-Project%20Page-blue?style=for-the-badge)](https://wangzy01.github.io/ACTIVE/index.html) &nbsp; [![📄 arXiv](https://img.shields.io/badge/📄-arXiv-red?style=for-the-badge)](https://arxiv.org/abs/2507.22522) &nbsp; [![🤗 Download Dataset](https://img.shields.io/badge/HuggingFace-Download-grey?style=for-the-badge&logo=huggingface&logoColor=white)](https://huggingface.co/datasets/ACTIVE2750/ACTIVE) &nbsp; [![Baidu Netdisk](https://img.shields.io/badge/Baidu%20Netdisk-Code%3A%20Ks6T-blue?style=for-the-badge)](https://pan.baidu.com/s/1N1agrCKDNMvQNP7C7jMDeg?pwd=Ks6T)
+[![🌐 Project Page](https://img.shields.io/badge/🌐-Project%20Page-blue?style=for-the-badge)](https://wangzy01.github.io/ACTIVE/index.html) &nbsp; [![📄 arXiv](https://img.shields.io/badge/📄-arXiv-red?style=for-the-badge)](https://arxiv.org/abs/2507.22522)
 
 This repository contains the official PyTorch implementation and dataset for our paper: **"Recognizing Actions from Robotic View for Natural Human-Robot Interaction"**, accepted at ICCV 2025.
 
@@ -8,7 +8,7 @@ This repository contains the official PyTorch implementation and dataset for our
 
 -----
 
-> **Update (Feb 2026):** We apologize that the initial release had an incorrect data split configuration due to code organization issues. This has now been corrected. We have also included the pre-generated meta file `datasets/active.list` for convenience.
+> **Update (Feb 2026):** We apologize that the initial release had an incorrect data split configuration due to code organization issues. This has now been corrected.
 
 -----
 
@@ -66,9 +66,7 @@ For a detailed environment specification, please see the `requirements.yml` file
 
 ## 📊 Dataset
 
-You can download the dataset from either **Hugging Face** or **Baidu Netdisk**:
-
-[![Download Dataset HuggingFace](https://img.shields.io/badge/HuggingFace-Download-lightgrey?style=for-the-badge&logo=huggingface)](https://huggingface.co/datasets/ACTIVE2750/ACTIVE) &nbsp; [![Download Dataset Baidu](https://img.shields.io/badge/Baidu%20Netdisk-Code%3A%20Ks6T-blue?style=for-the-badge)](https://pan.baidu.com/s/1N1agrCKDNMvQNP7C7jMDeg?pwd=Ks6T)
+Dataset links are temporarily under maintenance for benchmark protocol upgrade
 
 
 ### File Naming Convention
@@ -86,16 +84,14 @@ Example: `P002S003A001R001` means Person 2, Scene 3, Action 1, Repetition 1.
 
 ### Data Preparation (Meta Files)
 
-The training script (`active-train.py`) requires a meta file path (passed via `--data-meta`). We provide a pre-generated meta file `datasets/active.list` in this repository.
+The training script (`active-train.py`) requires a meta file path (passed via `--data-meta`).
 
 Meta File Format:
 
 It is a text file where each line contains the video name and the frame count, separated by a space.
 
 ```
-P001S003A001R001 24
-P001S003A001R002 16
-...
+<sequence_id> <frame_count>
 ```
 
 
@@ -122,7 +118,7 @@ The remaining 23 subjects are used for testing.
 ```bash
 python active-train.py \
   --data-path /path/to/ACTIVE \
-  --data-meta datasets/active.list \
+  --data-meta /path/to/active.list \
   --output-dir ./outputs/activepc
 ```
 
@@ -131,7 +127,7 @@ python active-train.py \
 ```bash
 python active-train.py \
   --data-path /path/to/ACTIVE \
-  --data-meta datasets/active.list \
+  --data-meta /path/to/active.list \
   --output-dir ./outputs/activepc \
   --resume ./outputs/activepc/checkpoint.pth
 ```
