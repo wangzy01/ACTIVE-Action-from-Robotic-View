@@ -2,17 +2,11 @@
 
 [![🌐 Project Page](https://img.shields.io/badge/🌐-Project%20Page-blue?style=for-the-badge)](https://wangzy01.github.io/ACTIVE/index.html) &nbsp; [![📄 arXiv](https://img.shields.io/badge/📄-arXiv-red?style=for-the-badge)](https://arxiv.org/abs/2507.22522)
 
-This repository contains the official PyTorch implementation and dataset for our paper: **"Recognizing Actions from Robotic View for Natural Human-Robot Interaction"**, accepted at ICCV 2025.
+This repository contains the official PyTorch implementation for our paper: **"Recognizing Actions from Robotic View for Natural Human-Robot Interaction"**, accepted at ICCV 2025.
 
 ![pipeline](assets/pipeline.png)
 
 -----
-
-> **Update (Feb 2026):** We apologize that the initial release had an incorrect data split configuration due to code organization issues. This has now been corrected.
-
------
-
-
 
 ## 📜 About The Project
 
@@ -61,51 +55,6 @@ Follow these steps to set up the environment and run our code.
         ```
 
 For a detailed environment specification, please see the `requirements.yml` file.
-
------
-
-## 📊 Dataset
-
-Dataset links are temporarily under maintenance for benchmark protocol upgrade
-
-
-### File Naming Convention
-
-The video files in the dataset follow the format `PxxxSxxxAxxxRxxx`. Each component represents:
-
-| **Component** | **Meaning**    | **Description**                       |
-| ------------- | -------------- | ------------------------------------- |
-| **P**         | **Person**     | Subject ID (e.g., `P002` is Person 2) |
-| **S**         | **Scene**      | Scene ID                              |
-| **A**         | **Action**     | Action Label                          |
-| **R**         | **Repetition** | Repetition Count                      |
-
-Example: `P002S003A001R001` means Person 2, Scene 3, Action 1, Repetition 1.
-
-### Data Preparation (Meta Files)
-
-The training script (`active-train.py`) requires a meta file path (passed via `--data-meta`).
-
-Meta File Format:
-
-It is a text file where each line contains the video name and the frame count, separated by a space.
-
-```
-<sequence_id> <frame_count>
-```
-
-
-### Evaluation Protocols
-
-For reproducibility, we follow a standard **Cross-Subject Evaluation** protocol. The 80 participants are split as follows:
-
-  * **Training Set:** 57 subjects
-  * **Testing Set:** 23 subjects
-
-The participant IDs used for the **training group** are:
-`1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 26, 27, 28, 30, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 52, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 76, 77, 78, 79`
-
-The remaining 23 subjects are used for testing.
 
 -----
 

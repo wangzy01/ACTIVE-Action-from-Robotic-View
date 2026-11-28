@@ -7,12 +7,8 @@ from ipdb import set_trace as st
 import joblib
 
 
-# Training set: 57 subjects, Testing set: 23 subjects (total 80 subjects)
-Cross_Subject = [
-    1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21,
-    23, 24, 25, 26, 27, 28, 30, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 52, 59,
-    60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 76, 77, 78, 79
-]
+# Configure training subject IDs for cross-subject evaluation
+Cross_Subject = []
 
 def clip_normalize(clip, epsilon=1e-6):
     pc = clip.view(-1, 3) 
